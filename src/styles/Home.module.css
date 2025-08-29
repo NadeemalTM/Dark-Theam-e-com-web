@@ -1,0 +1,108 @@
+.home-hero {
+  @apply relative overflow-hidden rounded-3xl;
+  min-height: 600px;
+}
+
+.home-hero::before {
+  @apply absolute inset-0;
+  content: '';
+  background: linear-gradient(
+    to bottom,
+    rgba(0,0,0,0.3),
+    rgba(0,0,0,0.7)
+  );
+  z-index: 1;
+}
+
+.hero-content {
+  @apply absolute inset-0 flex flex-col justify-center p-8 md:p-16 z-10;
+}
+
+.hero-title {
+  @apply text-4xl md:text-6xl font-bold;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+}
+
+.hero-description {
+  @apply mt-4 text-lg md:text-xl text-neutral-200 max-w-xl;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+}
+
+.hero-cta {
+  @apply mt-8;
+}
+
+.featured-section {
+  @apply my-24;
+}
+
+.featured-grid {
+  @apply grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6;
+}
+
+.product-card {
+  @apply relative group;
+}
+
+.product-image {
+  @apply aspect-[4/5] rounded-xl overflow-hidden;
+}
+
+.product-image img {
+  @apply w-full h-full object-cover transition-transform duration-700;
+}
+
+.product-card:hover .product-image img {
+  @apply scale-110;
+}
+
+.product-overlay {
+  @apply absolute inset-0 bg-gradient-to-t from-black/60 to-transparent 
+         opacity-0 group-hover:opacity-100 transition-opacity duration-300;
+}
+
+.product-content {
+  @apply absolute bottom-0 left-0 right-0 p-6 transform translate-y-4
+         group-hover:translate-y-0 transition-transform duration-300;
+}
+
+.category-tags {
+  @apply flex gap-2 flex-wrap mt-12 mb-8;
+}
+
+.category-tag {
+  @apply px-4 py-2 rounded-full border border-neutral-800 
+         hover:border-neutral-700 transition-colors cursor-pointer;
+}
+
+.category-tag.active {
+  @apply border-brand bg-brand/10 text-brand;
+}
+
+.newsletter-section {
+  @apply relative overflow-hidden rounded-2xl bg-surface-secondary p-8 md:p-12;
+}
+
+.newsletter-content {
+  @apply relative z-10 max-w-2xl mx-auto text-center;
+}
+
+.newsletter-form {
+  @apply mt-8 flex gap-4;
+}
+
+.newsletter-input {
+  @apply flex-1 bg-surface-primary rounded-lg px-4 py-3 
+         border border-neutral-800 focus:border-brand outline-none;
+}
+
+/* Animations */
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-20px); }
+  100% { transform: translateY(0px); }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
